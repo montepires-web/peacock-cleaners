@@ -11,11 +11,8 @@ export function Hero() {
           <p className="lead">{brand.heroLead}</p>
           <p className="area-inline">{brand.areaLine}</p>
           <div className="hero-actions">
-            <Link className="btn btn-primary" href="/#quote">
-              Book your clean
-            </Link>
-            <Link className="btn btn-ghost" href="/?request=estimate#quote">
-              Free in-home estimate
+            <Link className="btn btn-primary" href={brand.ctaHref}>
+              {brand.ctaLabel}
             </Link>
             <Link className="btn btn-ghost" href="/#packages">
               See packages

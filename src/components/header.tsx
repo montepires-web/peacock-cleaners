@@ -4,10 +4,10 @@ import { Wordmark } from "@/components/wordmark";
 
 const links = [
   { href: "/#packages", label: "Packages" },
-  { href: "/#addons", label: "Add-ons" },
   { href: "/#specialties", label: "Specialties" },
   { href: "/#area", label: "Area" },
   { href: "/#quote", label: "Quote" },
+  { href: "/meet-us", label: "Meet Us" },
   { href: "/process", label: "Our Process" },
   { href: "/faq", label: "FAQ" },
 ] as const;
@@ -31,11 +31,8 @@ export function Header() {
           <Wordmark />
         </Link>
         <div className="header-actions">
-          <Link className="btn btn-primary header-cta" href="/#quote">
-            Book your clean
-          </Link>
-          <Link className="btn btn-ghost header-cta" href="/?request=estimate#quote">
-            Free in-home estimate
+          <Link className="btn btn-primary header-cta" href={brand.ctaHref}>
+            {brand.ctaLabel}
           </Link>
         </div>
       </div>

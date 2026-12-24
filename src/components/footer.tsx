@@ -21,6 +21,9 @@ export function Footer() {
           </a>
         </p>
         <p className="footer-links">
+          <Link className="text-link" href="/meet-us">
+            Meet Us
+          </Link>
           <Link className="text-link" href="/process">
             Our Process
           </Link>

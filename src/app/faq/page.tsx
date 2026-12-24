@@ -42,11 +42,8 @@ export default function FaqPage() {
                 </a>
               </p>
               <div className="faq-cta-actions">
-                <Link className="btn btn-primary" href="/#quote">
-                  Book your clean
-                </Link>
-                <Link className="btn btn-ghost" href="/?request=estimate#quote">
-                  Free in-home estimate
+                <Link className="btn btn-primary" href={brand.ctaHref}>
+                  {brand.ctaLabel}
                 </Link>
               </div>
             </div>

@@ -6,7 +6,7 @@ One-page site for Peacock Cleaners, a trade name of Filter Run LLC. The page sta
 
 Edit [`src/config/brand.ts`](src/config/brand.ts) to change the public name, phone, email, quote from-address, and colors. The page reads those values from that file.
 
-The logo is [`public/peacock-mark.png`](public/peacock-mark.png). `src/app/icon.png` and `src/app/apple-icon.png` are resized from that file. Replace the PNG and regenerate those icons together. Do not redraw the mark. The hero and the booking band show that mark, large, in a soft teal circle.
+The logo is [`public/peacock-mark.png`](public/peacock-mark.png). `src/app/icon.png` and `src/app/apple-icon.png` are resized from that file. Replace the PNG and regenerate those icons together. Do not redraw the mark. The hero shows that mark, large, in a soft teal circle.
 
 ## Develop
 

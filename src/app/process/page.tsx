@@ -86,11 +86,8 @@ export default function ProcessPage() {
           <div className="wrap">
             <h2 id="process-cta-heading">Ready to get started?</h2>
             <div className="process-cta-actions">
-              <Link className="btn btn-primary" href="/?request=estimate#quote">
-                Free in-home estimate
-              </Link>
-              <Link className="btn btn-ghost" href="/#quote">
-                Book a clean
+              <Link className="btn btn-primary" href={brand.ctaHref}>
+                {brand.ctaLabel}
               </Link>
             </div>
             <p>
