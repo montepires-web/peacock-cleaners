@@ -204,7 +204,7 @@ export function FaqList() {
         </div>
       </details>
       <details className="faq-item">
-        <summary>Do you offer a military discount?</summary>
+        <summary>Do you offer a military, first responder, or nurse discount?</summary>
         <div className="faq-answer">
           <p>
             {brand.discountTitle}: {brand.discountDetail}

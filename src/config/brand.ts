@@ -42,8 +42,8 @@ export const brand = {
     { id: "book", title: "Book a clean", subject: "Booking request" },
     { id: "estimate", title: "Free in-home estimate", subject: "Free estimate request" },
   ] as const,
-  discountTitle: "Military & Veteran Discount",
-  discountDetail: "10% off for military and veteran households.",
+  discountTitle: "Military, First Responder & Nurse Discount",
+  discountDetail: "10% off for military, veterans, first responders, and nurses.",
   colors: {
     navy: "#042A5D",
     navyHover: "#06367A",
@@ -226,8 +226,8 @@ export const brand = {
         detail: "Packages are built around the rooms and surfaces that make a home feel finished.",
       },
       {
-        title: "10% military & veteran discount",
-        detail: "Military and veteran households receive 10% off.",
+        title: "Military, First Responder & Nurse Discount",
+        detail: "10% off for military, veterans, first responders, and nurses.",
       },
       {
         title: "Flexible scheduling",
