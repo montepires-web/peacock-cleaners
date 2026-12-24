@@ -4,7 +4,8 @@ import { SectionHeading } from "@/components/section-heading";
 
 export function EstimateOffer() {
   return (
-    <section className="section band-warm" id="estimate" aria-labelledby="estimate-heading">
+    <section className="section photo-band estimate-band" id="estimate" aria-labelledby="estimate-heading">
+      <div className="photo-band-media estimate-photo" aria-hidden="true" />
       <div className="wrap estimate-offer">
         <SectionHeading
           id="estimate-heading"

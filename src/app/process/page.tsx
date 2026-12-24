@@ -59,14 +59,17 @@ export default function ProcessPage() {
     <>
       <Header />
       <main id="content">
-        <section className="section process-page" aria-labelledby="process-heading">
+        <section className="process-title photo-band" aria-labelledby="process-heading">
+          <div className="photo-band-media process-photo" aria-hidden="true" />
+          <div className="wrap process-intro">
+            <h1 id="process-heading">Our Process</h1>
+            <p className="lead">
+              From the first call to every clean after, here&apos;s how we take care of your home.
+            </p>
+          </div>
+        </section>
+        <section className="section process-page">
           <div className="wrap">
-            <div className="process-intro">
-              <h1 id="process-heading">Our Process</h1>
-              <p className="lead">
-                From the first call to every clean after, here&apos;s how we take care of your home.
-              </p>
-            </div>
             <ol className="process-steps">
               {steps.map((step, index) => (
                 <li key={step.title}>

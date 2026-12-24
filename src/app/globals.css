@@ -290,26 +290,136 @@ img {
   padding-inline: 0.9rem;
 }
 
+.photo-band {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--white);
+}
+
+.photo-band-media {
+  position: absolute;
+  inset: -8px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: blur(2px);
+  transform: scale(1.02);
+  z-index: 0;
+}
+
+.photo-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--navy) 50%, transparent) 0%,
+    color-mix(in srgb, var(--navy) 46%, transparent) 38%,
+    color-mix(in srgb, var(--navy) 40%, transparent) 100%
+  );
+  z-index: 1;
+}
+
+.book-band.photo-band::before {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--navy) 40%, transparent) 0%,
+    color-mix(in srgb, var(--navy) 46%, transparent) 42%,
+    color-mix(in srgb, var(--navy) 50%, transparent) 100%
+  );
+}
+
+.photo-band > :not(.photo-band-media) {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-photo {
+  background-image: url("/hero-livingroom.jpg");
+}
+
+.book-photo {
+  background-image: url("/loft-wide.jpg");
+  background-position: 64% 42%;
+  background-size: 135%;
+}
+
+.air-photo {
+  background-image: url("/newspaper-wall-sofas.jpg");
+  background-position: center 78%;
+  background-size: cover;
+}
+
+.estimate-photo {
+  background-image: url("/library-bookshelves.jpg");
+  background-position: center 28%;
+}
+
+.process-photo {
+  background-image: url("/loft-wide.jpg");
+  background-position: 72% center;
+  background-size: 155%;
+}
+
+.photo-band h1,
+.photo-band h2 {
+  text-shadow: 0 1px 2px rgba(4, 42, 93, 0.55);
+}
+
 .hero {
-  padding: 2rem 0 2.6rem;
+  padding: 3.4rem 0 3.8rem;
   scroll-margin-top: 7.5rem;
 }
 
-.hero-grid {
-  display: grid;
-  gap: 1.75rem;
-  align-items: center;
+.hero-copy {
+  max-width: 40rem;
 }
 
 .hero h1 {
   max-width: 12ch;
   font-size: clamp(2.6rem, 12vw, 5.2rem);
+  color: var(--white);
+}
+
+.hero .lead,
+.hero .area-inline,
+.photo-band .section-heading h2,
+.photo-band .section-lead,
+.photo-band .estimate-offer p,
+.photo-band .air-card h2,
+.photo-band .air-card p {
+  color: var(--white);
+}
+
+.hero .lead {
+  max-width: 34rem;
 }
 
 .area-inline {
   margin-top: 0.35rem;
   color: var(--navy);
   font-weight: 700;
+}
+
+.hero .area-inline {
+  color: color-mix(in srgb, var(--white) 92%, var(--sky));
+}
+
+.hero-phone {
+  margin-top: 0.85rem;
+}
+
+.hero-phone a {
+  color: var(--gold);
+  font-size: 1.35rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.hero-phone a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 .hero-actions {
@@ -322,6 +432,46 @@ img {
 
 .hero-actions .btn {
   width: 100%;
+}
+
+.hero .btn-primary,
+.estimate-band .btn-primary {
+  background: var(--white);
+  color: var(--navy);
+}
+
+.hero .btn-primary:hover,
+.estimate-band .btn-primary:hover {
+  background: var(--sky);
+}
+
+.hero .btn-ghost {
+  color: var(--white);
+  border-color: color-mix(in srgb, var(--white) 72%, transparent);
+  background: transparent;
+}
+
+.hero .btn-ghost:hover {
+  background: color-mix(in srgb, var(--white) 14%, transparent);
+}
+
+.photo-band .kicker {
+  color: var(--gold);
+}
+
+.photo-band .kicker::before {
+  background: var(--gold);
+}
+
+.photo-band .air-card {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding-inline: 0;
+}
+
+.photo-band .text-link {
+  color: var(--gold);
 }
 
 .mark-medal {
@@ -799,13 +949,23 @@ select {
 
 .process-intro {
   max-width: 40rem;
-  margin-bottom: 2.2rem;
+  margin-bottom: 0;
 }
 
-.process-page h1 {
+.process-title {
+  padding: 4.4rem 0 4.8rem;
+}
+
+.process-page h1,
+.process-title h1 {
   margin: 0;
   max-width: 10ch;
   font-size: clamp(3rem, 9vw, 5.4rem);
+}
+
+.process-title h1,
+.process-title .lead {
+  color: var(--white);
 }
 
 .process-steps {
@@ -1027,7 +1187,23 @@ select {
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 63.99rem) {
+  .air-photo {
+    background-position: center 92%;
+    background-size: auto 240%;
+  }
+}
+
 @media (max-width: 47.99rem) {
+  .photo-band::before,
+  .book-band.photo-band::before {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--navy) 50%, transparent) 0%,
+      color-mix(in srgb, var(--navy) 44%, transparent) 100%
+    );
+  }
+
   .header-bar {
     flex-wrap: wrap;
     row-gap: 0.55rem;
@@ -1131,21 +1307,12 @@ select {
   }
 
   .hero {
-    padding: 3.2rem 0 4rem;
-  }
-
-  .hero-grid,
-  .book-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
-    gap: 3rem;
+    padding: 5.5rem 0 6rem;
   }
 
   .book-grid {
     grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .hero-mark {
-    justify-self: end;
+    gap: 3rem;
   }
 
   .package-grid {
