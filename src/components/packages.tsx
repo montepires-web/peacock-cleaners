@@ -1,3 +1,4 @@
+import { Addons } from "@/components/addons";
 import { brand } from "@/config/brand";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -34,6 +35,7 @@ export function Packages() {
             </article>
           ))}
         </div>
+        <Addons />
         <p className="price-note">{brand.priceNote}</p>
         <p className="discount-note">
           <strong>{brand.discountTitle}:</strong> {brand.discountDetail}

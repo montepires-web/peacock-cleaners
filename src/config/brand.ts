@@ -172,6 +172,71 @@ export const brand = {
     href: "https://filterrun.com",
     linkLabel: "filterrun.com",
   },
+  reviews: {
+    kicker: "Reviews",
+    title: "Notes from the homes we clean",
+    lead: "A short look at the kind of visit we aim for. These cards are samples until real client notes are ready.",
+    placeholderNote:
+      "Sample reviews — replace with real client testimonials before launch.",
+    items: [
+      {
+        id: "sample-lynchburg",
+        quote:
+          "Sample review: a regular clean that left the kitchen and baths ready for the week, on the day we asked for.",
+        attribution: "Sample Client — Lynchburg, VA",
+      },
+      {
+        id: "sample-forest",
+        quote:
+          "Sample review: a rental turnover that was easy to book, with the rooms reset between guests.",
+        attribution: "Sample Client — Forest, VA",
+      },
+      {
+        id: "sample-bedford",
+        quote:
+          "Sample review: a deeper first visit, then a steady schedule so the house did not start over each time.",
+        attribution: "Sample Client — Bedford, VA",
+      },
+    ],
+  },
+  meetUs: {
+    kicker: "Meet Us",
+    title: "Meet Us",
+    intro:
+      "Peacock Cleaners is a military-owned and operated local residential and rental cleaning business serving Lynchburg, Forest, Bedford, Amherst, and Madison Heights, Virginia. Peacock Cleaners is a trade name of Filter Run LLC. We partner with Filter Run for optional scheduled air filter replacements.",
+    photo: {
+      src: "",
+      alt: "Erica and Paulo of Peacock Cleaners",
+      placeholderLabel: "Photo placeholder",
+      placeholderCaption: "Erica & Paulo / the team — drop in a real photo here.",
+    },
+    storyHeading: "A local team you can welcome in",
+    storyNote: "Placeholder founder story — replace with Erica and Paulo's own words before launch.",
+    story: [
+      "Erica and Paulo run Peacock Cleaners as a local, military-owned and operated cleaning business. The work is residential and rental homes in Lynchburg and the towns nearby, with the same care they would want in their own house.",
+      "This founder story is placeholder copy. Replace it with the real introduction from Erica and Paulo before launch.",
+    ],
+    highlights: [
+      {
+        title: "Trusted local service",
+        detail: "A neighborhood cleaning team for homes and rentals in the Lynchburg area.",
+      },
+      {
+        title: "Attention to detail",
+        detail: "Packages are built around the rooms and surfaces that make a home feel finished.",
+      },
+      {
+        title: "10% military & veteran discount",
+        detail: "Military and veteran households receive 10% off.",
+      },
+      {
+        title: "Flexible scheduling",
+        detail: "Weekly, biweekly, monthly, or a one-time visit, arranged around the home.",
+      },
+    ],
+    ctaTitle: "Ready to book a clean?",
+    ctaLead: "Tell us about the home. We confirm the price before the first visit.",
+  },
 } as const;
 
 export const formTowns = [...brand.towns, "Other"] as const;

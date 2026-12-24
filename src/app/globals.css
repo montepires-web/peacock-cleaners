@@ -494,6 +494,163 @@ img {
   white-space: nowrap;
 }
 
+.addons-block {
+  margin-top: 1.6rem;
+  padding: 1.25rem 1.15rem 1.3rem;
+  background: var(--gold-wash);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+  border-radius: 1.15rem;
+  scroll-margin-top: 7.5rem;
+}
+
+.addons-block h3 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+
+.addons-lead {
+  margin: 0.45rem 0 1rem;
+  max-width: 40rem;
+  color: var(--muted);
+}
+
+.reviews-section {
+  background: var(--paper);
+}
+
+.sample-note {
+  max-width: 42rem;
+  margin: 0 0 1.1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.sample-badge {
+  display: inline-flex;
+  align-items: center;
+  margin: 0 0 0.7rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--gold-wash);
+  color: var(--navy);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.review-grid,
+.meet-highlights {
+  display: grid;
+  gap: 1rem;
+}
+
+.review-card,
+.meet-highlights li {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  box-shadow: 0 14px 36px rgba(4, 42, 93, 0.05);
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 1.15rem 1.1rem 1.2rem;
+}
+
+.review-card blockquote {
+  margin: 0;
+}
+
+.review-card blockquote p {
+  color: var(--navy);
+}
+
+.review-card figcaption {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.meet-page h1 {
+  margin: 0;
+  max-width: 10ch;
+  font-size: clamp(3rem, 9vw, 5.4rem);
+}
+
+.meet-grid {
+  display: grid;
+  gap: 1.4rem;
+  margin-bottom: 2.4rem;
+}
+
+.meet-photo {
+  margin: 0;
+}
+
+.meet-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 1.15rem;
+}
+
+.photo-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 0.45rem;
+  min-height: 16rem;
+  padding: 1.4rem 1.2rem;
+  text-align: center;
+  background: var(--sky);
+  border: 1.5px dashed color-mix(in srgb, var(--teal) 45%, var(--line));
+  border-radius: 1.15rem;
+  color: var(--muted);
+}
+
+.photo-placeholder-label {
+  margin: 0;
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.meet-story h2 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.meet-story p + p {
+  margin-top: 0.75rem;
+}
+
+.meet-story p {
+  color: var(--muted);
+}
+
+.meet-highlights {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meet-highlights li {
+  padding: 1.15rem 1.1rem;
+}
+
+.meet-highlights h3 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.meet-highlights p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
 .specialty-card {
   padding: 1.15rem 1.1rem;
 }
@@ -779,6 +936,11 @@ select {
 .faq-cta {
   max-width: 46rem;
   margin-top: 2rem;
+}
+
+.faq-cta h2 {
+  margin: 0 0 0.45rem;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
 }
 
 .faq-cta .phone-link {
@@ -1096,8 +1258,15 @@ select {
 
   .package-grid,
   .specialty-grid,
-  .contact-grid {
+  .contact-grid,
+  .review-grid,
+  .meet-highlights {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .meet-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
   }
 
   .form-grid {
@@ -1153,8 +1322,13 @@ select {
     align-items: stretch;
   }
 
-  .specialty-grid {
+  .specialty-grid,
+  .review-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .meet-highlights {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .contact-grid {
