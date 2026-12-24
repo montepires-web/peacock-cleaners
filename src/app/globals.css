@@ -503,6 +503,169 @@ img {
   color: var(--muted);
 }
 
+.rental-note {
+  margin-top: 0.8rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.rental-note p + p {
+  margin-top: 0.45rem;
+}
+
+.addon-rental {
+  align-items: center;
+}
+
+.addon-rental-note {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.rental-page h1 {
+  margin: 0;
+  color: var(--navy);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.rental-card-form {
+  max-width: 52rem;
+  padding: 1.15rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  box-shadow: 0 14px 36px rgba(4, 42, 93, 0.05);
+}
+
+.rental-card-form > .field,
+.rental-card-form > .hint,
+.rental-fields,
+.rental-summary {
+  margin-top: 1rem;
+}
+
+.period-toggle,
+.rental-packages {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.period-option,
+.rental-package {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.8rem 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--ivory);
+  cursor: pointer;
+}
+
+.period-option {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 750;
+}
+
+.period-option input,
+.rental-package input {
+  width: 1.15rem;
+  height: 1.15rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--navy);
+}
+
+.period-option:has(input:checked),
+.rental-package.is-selected,
+.rental-package:has(input:checked) {
+  border-color: var(--navy);
+  background: var(--sky);
+}
+
+.rental-package-name {
+  font-weight: 750;
+  color: var(--navy);
+}
+
+.rental-package-totes {
+  color: var(--muted);
+}
+
+.rental-package-price {
+  font-weight: 750;
+  color: var(--navy);
+}
+
+.rental-summary {
+  padding: 0.9rem 1rem;
+  background: var(--sky);
+  border-radius: 0.9rem;
+}
+
+.rental-summary h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.2rem;
+  color: var(--navy);
+}
+
+.rental-summary dl {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+}
+
+.rental-summary dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rental-summary dt {
+  color: var(--muted);
+}
+
+.rental-summary dd {
+  margin: 0;
+  font-weight: 750;
+  text-align: right;
+}
+
+.rental-thanks {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  background: var(--gold-wash);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+}
+
+.rental-thanks p {
+  margin: 0;
+}
+
+@media (min-width: 40rem) {
+  .addon-rental {
+    grid-column: 1 / -1;
+  }
+
+  .period-toggle {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rental-packages {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rental-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .book-band {
   background: var(--navy);
   color: var(--white);

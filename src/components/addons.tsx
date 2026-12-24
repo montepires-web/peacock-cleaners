@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { brand } from "@/config/brand";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -18,6 +19,15 @@ export function Addons() {
               <strong>{item.price}</strong>
             </li>
           ))}
+          <li className="addon-rental">
+            <span>
+              {brand.rentals.addonTitle}
+              <span className="addon-rental-note">{brand.rentals.addonNote}</span>
+            </span>
+            <Link className="text-link" href={brand.rentals.href}>
+              {brand.rentals.homeLink}
+            </Link>
+          </li>
         </ul>
       </div>
     </section>
