@@ -698,6 +698,20 @@ img {
   margin-top: 0.75rem;
 }
 
+.meet-experience {
+  max-width: 42rem;
+  margin: 0 0 2.4rem;
+}
+
+.meet-experience h2 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+}
+
+.meet-experience p {
+  color: var(--muted);
+}
+
 .meet-story p {
   color: var(--muted);
 }

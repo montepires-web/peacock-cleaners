@@ -4,7 +4,6 @@ import { Wordmark } from "@/components/wordmark";
 
 const links = [
   { href: "/#packages", label: "Packages" },
-  { href: "/#addons", label: "Add-ons" },
   { href: "/#specialties", label: "Specialties" },
   { href: "/#area", label: "Area" },
   { href: "/#quote", label: "Quote" },

@@ -237,6 +237,9 @@ export const brand = {
       "Erica and Paulo run Peacock Cleaners as a local, military-owned and operated cleaning business. The work is residential and rental homes in Lynchburg and the towns nearby, with the same care they would want in their own house.",
       "This founder story is placeholder copy. Replace it with the real introduction from Erica and Paulo before launch.",
     ],
+    experienceTitle: "10+ Years of Rental & Airbnb Experience",
+    experienceBody:
+      "As longtime rental and Airbnb owners for over 10 years, we know firsthand how much a clean, welcoming home matters — whether we're cleaning it ourselves or trusting someone else to.",
     highlights: [
       {
         title: "Trusted local service",

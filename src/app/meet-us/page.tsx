@@ -67,6 +67,10 @@ export default function MeetUsPage() {
                 ))}
               </div>
             </div>
+            <div className="meet-experience">
+              <h2>{meetUs.experienceTitle}</h2>
+              <p>{meetUs.experienceBody}</p>
+            </div>
             <SectionHeading
               id="meet-highlights-heading"
               kicker="Why families call"
