@@ -1,5 +1,11 @@
 import Link from "next/link";
-import { brand } from "@/config/brand";
+import {
+  brand,
+  communityDiscountDetail,
+  recurringDiscountLabel,
+  referralDetail,
+  referralOfferLine,
+} from "@/config/brand";
 
 export function FaqList() {
   const [essential, premium, signature] = brand.packages;
@@ -36,6 +42,10 @@ export function FaqList() {
           <p>
             Weekly, every two weeks, monthly and one-time cleanings, plus move-in and move-out cleans.
             We&apos;ll work around your schedule.
+          </p>
+          <p>
+            {brand.recurringDiscounts.title}:{" "}
+            {brand.recurringDiscounts.items.map((item) => recurringDiscountLabel(item)).join(", ")}.
           </p>
         </div>
       </details>
@@ -204,10 +214,29 @@ export function FaqList() {
         </div>
       </details>
       <details className="faq-item">
-        <summary>Do you offer a military, first responder, or nurse discount?</summary>
+        <summary>Do you offer a community or hero discount?</summary>
         <div className="faq-answer">
           <p>
-            {brand.discountTitle}: {brand.discountDetail}
+            {brand.communityDiscount.title}: {communityDiscountDetail()}
+          </p>
+        </div>
+      </details>
+      <details className="faq-item">
+        <summary>Do you offer a discount for recurring visits?</summary>
+        <div className="faq-answer">
+          <p>{brand.recurringDiscounts.lead}</p>
+          <ul>
+            {brand.recurringDiscounts.items.map((item) => (
+              <li key={item.id}>{recurringDiscountLabel(item)}</li>
+            ))}
+          </ul>
+        </div>
+      </details>
+      <details className="faq-item">
+        <summary>Do you have a referral program?</summary>
+        <div className="faq-answer">
+          <p>
+            {brand.referralProgram.title}: {referralOfferLine()}. {referralDetail()}
           </p>
         </div>
       </details>

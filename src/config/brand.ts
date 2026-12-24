@@ -12,6 +12,10 @@
  *
  * Quote mail uses `quoteFrom` and `quoteTo`. The Resend API key stays in
  * RESEND_API_KEY on the host, not in this file.
+ *
+ * Savings live here too: community discount percent and audience, recurring
+ * percents, and referral dollar amounts. Display lines are built from those
+ * numbers so a later tweak stays consistent across the site.
  */
 export const brand = {
   name: "Peacock Cleaners",
@@ -42,8 +46,25 @@ export const brand = {
     { id: "book", title: "Book a clean", subject: "Booking request" },
     { id: "estimate", title: "Free in-home estimate", subject: "Free estimate request" },
   ] as const,
-  discountTitle: "Military, First Responder & Nurse Discount",
-  discountDetail: "10% off for military, veterans, first responders, and nurses.",
+  communityDiscount: {
+    title: "Community & Hero Discount",
+    percent: 10,
+    audience: "military, veterans, first responders, nurses, teachers, and seniors",
+  },
+  recurringDiscounts: {
+    title: "Recurring visit savings",
+    lead: "Keep a regular schedule and save on every recurring clean.",
+    items: [
+      { id: "monthly", label: "Monthly", percent: 10 },
+      { id: "biweekly", label: "Biweekly", percent: 12 },
+      { id: "weekly", label: "Weekly", percent: 15 },
+    ],
+  },
+  referralProgram: {
+    title: "Client Referral Program",
+    giveAmount: 25,
+    getAmount: 25,
+  },
   colors: {
     navy: "#042A5D",
     navyHover: "#06367A",
@@ -226,10 +247,6 @@ export const brand = {
         detail: "Packages are built around the rooms and surfaces that make a home feel finished.",
       },
       {
-        title: "Military, First Responder & Nurse Discount",
-        detail: "10% off for military, veterans, first responders, and nurses.",
-      },
-      {
         title: "Flexible scheduling",
         detail: "Weekly, biweekly, monthly, or a one-time visit, arranged around the home.",
       },
@@ -251,3 +268,25 @@ export type AddonId = (typeof brand.addons)[number]["id"];
 export type FrequencyId = (typeof brand.frequencies)[number]["id"];
 export type TownOption = (typeof formTowns)[number];
 export type RequestType = (typeof brand.requests)[number]["id"];
+
+export function communityDiscountDetail() {
+  const { percent, audience } = brand.communityDiscount;
+  return `${percent}% off for ${audience}.`;
+}
+
+export function recurringDiscountLabel(item: { label: string; percent: number }) {
+  return `${item.percent}% off ${item.label.toLowerCase()}`;
+}
+
+export function referralOfferLine() {
+  const { giveAmount, getAmount } = brand.referralProgram;
+  return `Give $${giveAmount}, Get $${getAmount}`;
+}
+
+export function referralDetail() {
+  const { giveAmount, getAmount } = brand.referralProgram;
+  if (giveAmount === getAmount) {
+    return `When a client refers a friend who books their first clean, both get $${giveAmount} off.`;
+  }
+  return `When a client refers a friend who books their first clean, they get $${giveAmount} off and you get $${getAmount} off.`;
+}

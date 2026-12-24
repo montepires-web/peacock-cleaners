@@ -4,7 +4,13 @@ import Link from "next/link";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { SectionHeading } from "@/components/section-heading";
-import { brand } from "@/config/brand";
+import {
+  brand,
+  communityDiscountDetail,
+  recurringDiscountLabel,
+  referralDetail,
+  referralOfferLine,
+} from "@/config/brand";
 
 const { meetUs } = brand;
 
@@ -73,7 +79,22 @@ export default function MeetUsPage() {
                   <p>{item.detail}</p>
                 </li>
               ))}
+              <li>
+                <h3>{brand.communityDiscount.title}</h3>
+                <p>{communityDiscountDetail()}</p>
+              </li>
             </ul>
+            <div className="savings-block meet-savings">
+              <p className="kicker">Savings</p>
+              <h2>Ways to save</h2>
+              <p>
+                {brand.recurringDiscounts.title}:{" "}
+                {brand.recurringDiscounts.items.map((item) => recurringDiscountLabel(item)).join(", ")}.
+              </p>
+              <p>
+                {brand.referralProgram.title}: {referralOfferLine()}. {referralDetail()}
+              </p>
+            </div>
             <div className="faq-cta">
               <h2>{meetUs.ctaTitle}</h2>
               <p>{meetUs.ctaLead}</p>

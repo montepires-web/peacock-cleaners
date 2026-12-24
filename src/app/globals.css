@@ -460,6 +460,77 @@ img {
   color: var(--navy);
 }
 
+.savings-block {
+  margin-top: 1.4rem;
+  padding: 1.25rem 1.15rem 1.3rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  box-shadow: 0 14px 36px rgba(4, 42, 93, 0.05);
+  scroll-margin-top: 7.5rem;
+}
+
+.savings-block h3,
+.savings-block h2 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+
+.savings-block .discount-note {
+  margin-top: 0.7rem;
+}
+
+.savings-recurring {
+  margin-top: 1rem;
+}
+
+.savings-lead,
+.referral-callout p {
+  margin-top: 0.35rem;
+  color: var(--muted);
+}
+
+.savings-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.savings-pills li {
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: var(--gold-wash);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, var(--line));
+  font-weight: 700;
+}
+
+.referral-callout {
+  margin-top: 1.1rem;
+  padding: 1rem 1.05rem;
+  background: var(--sky);
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+}
+
+.referral-offer {
+  margin: 0.15rem 0 0;
+  color: var(--navy);
+  font-family: var(--font-display), Fraunces, serif;
+  font-size: 1.7rem;
+  font-weight: 560;
+}
+
+.meet-savings {
+  margin: 1.6rem 0 0;
+}
+
+.meet-savings p + p {
+  margin-top: 0.55rem;
+}
+
 .band-warm {
   background: var(--gold-wash);
 }

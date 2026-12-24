@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { brand } from "@/config/brand";
+import { brand, communityDiscountDetail } from "@/config/brand";
 
 export function BookBand() {
   return (
@@ -16,7 +16,7 @@ export function BookBand() {
             visit and the price.
           </p>
           <p className="band-discount">
-            {brand.discountTitle}: {brand.discountDetail}
+            {brand.communityDiscount.title}: {communityDiscountDetail()}
           </p>
           <a className="btn btn-gold" href="#quote">
             Request your quote
