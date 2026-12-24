@@ -3,7 +3,8 @@ import { brand } from "@/config/brand";
 
 export function BookBand() {
   return (
-    <section className="book-band" aria-labelledby="book-heading">
+    <section className="book-band photo-band" aria-labelledby="book-heading">
+      <div className="photo-band-media book-photo" aria-hidden="true" />
       <div className="wrap book-grid">
         <figure className="mark-medal band-mark">
           <Image src="/peacock-mark.png" alt="" width={371} height={400} />
