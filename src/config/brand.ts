@@ -131,7 +131,7 @@ export const brand = {
     { id: "windows", title: "Interior windows", price: "$6–$10 each" },
     { id: "laundry", title: "Laundry (wash and fold)", price: "$25/load" },
     { id: "cabinets", title: "Inside cabinets", price: "$50+" },
-    { id: "closet", title: "Closet organization", price: "$45/hour" },
+    { id: "closet", title: "Closet organization", price: "Starting at $35" },
     {
       id: "pantry",
       title: "Pantry and home organization",
