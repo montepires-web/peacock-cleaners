@@ -179,7 +179,7 @@ export function FaqList() {
         <div className="faq-answer">
           <p>
             {signature.title} is the one for a first visit, a deep or seasonal clean, or a home
-            that is very dirty. If you are not sure, book a free in-home estimate and we will walk
+            that is very dirty. If you are not sure, request a free estimate and we will walk
             through the home before the first clean.
           </p>
         </div>

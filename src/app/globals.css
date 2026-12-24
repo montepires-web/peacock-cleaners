@@ -124,7 +124,6 @@ img {
 }
 
 .section-heading h2,
-.book-band h2,
 .air-card h2,
 .hero h1,
 .thanks h3 {
@@ -133,7 +132,6 @@ img {
 }
 
 .section-heading h2,
-.book-band h2,
 .air-card h2,
 .thanks h3 {
   font-size: clamp(2rem, 5vw, 3rem);
@@ -745,45 +743,6 @@ img {
   color: var(--muted);
 }
 
-.book-band {
-  background: var(--navy);
-  color: var(--white);
-  padding: 3rem 0;
-  scroll-margin-top: 7.5rem;
-}
-
-.book-grid {
-  display: grid;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-.book-band h2,
-.book-band p {
-  color: var(--white);
-}
-
-.kicker-on-dark {
-  color: var(--gold);
-}
-
-.kicker-on-dark::before {
-  background: var(--gold);
-}
-
-.band-discount {
-  margin: 0.8rem 0 1.15rem;
-  color: var(--gold);
-  font-weight: 750;
-}
-
-.band-mark {
-  width: min(14rem, 70vw);
-  margin-inline: auto;
-  background: color-mix(in srgb, var(--teal) 22%, var(--white));
-  border-color: var(--gold);
-}
-
 .air-card {
   max-width: 46rem;
   padding: 1.5rem 1.25rem;
@@ -1388,14 +1347,9 @@ select {
     padding: 3.2rem 0 4rem;
   }
 
-  .hero-grid,
-  .book-grid {
+  .hero-grid {
     grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
     gap: 3rem;
-  }
-
-  .book-grid {
-    grid-template-columns: auto minmax(0, 1fr);
   }
 
   .hero-mark {

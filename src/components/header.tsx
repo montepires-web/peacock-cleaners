@@ -31,11 +31,8 @@ export function Header() {
           <Wordmark />
         </Link>
         <div className="header-actions">
-          <Link className="btn btn-primary header-cta" href="/#quote">
-            Book your clean
-          </Link>
-          <Link className="btn btn-ghost header-cta" href="/?request=estimate#quote">
-            Free in-home estimate
+          <Link className="btn btn-primary header-cta" href={brand.ctaHref}>
+            {brand.ctaLabel}
           </Link>
         </div>
       </div>

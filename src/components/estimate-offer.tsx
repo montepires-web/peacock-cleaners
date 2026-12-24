@@ -13,8 +13,8 @@ export function EstimateOffer() {
           lead={brand.estimate.lead}
         />
         <p>{brand.estimate.body}</p>
-        <Link className="btn btn-primary" href="/?request=estimate#quote">
-          Request a free estimate
+        <Link className="btn btn-primary" href={brand.ctaHref}>
+          {brand.ctaLabel}
         </Link>
       </div>
     </section>

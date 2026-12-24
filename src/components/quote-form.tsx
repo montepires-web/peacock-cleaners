@@ -86,7 +86,7 @@ export function QuoteForm() {
   const [formKey, setFormKey] = useState(0);
   const searchParams = useSearchParams();
   const urlKey = searchParams.toString();
-  const urlRequest: RequestType = searchParams.get("request") === "estimate" ? "estimate" : "book";
+  const urlRequest: RequestType = searchParams.get("request") === "book" ? "book" : "estimate";
   const [requestType, setRequestType] = useState<RequestType>(urlRequest);
   const [seenUrl, setSeenUrl] = useState(urlKey);
   if (seenUrl !== urlKey) {
@@ -503,7 +503,7 @@ export function QuoteForm() {
         </Field>
       </div>
       <button className="btn btn-primary btn-submit" type="submit" disabled={status === "submitting"}>
-        {status === "submitting" ? "Sending…" : isEstimate ? "Request a free estimate" : "Request your quote"}
+        {status === "submitting" ? "Sending…" : isEstimate ? brand.ctaLabel : "Request your quote"}
       </button>
       <noscript>
         <p className="hint">This form needs JavaScript. Use the phone or email in the contact section.</p>

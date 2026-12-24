@@ -30,8 +30,8 @@ export function Packages() {
                   <li key={line}>{line}</li>
                 ))}
               </ul>
-              <a className="btn btn-primary" href="#quote">
-                Request this clean
+              <a className="btn btn-primary" href={brand.ctaHref}>
+                {brand.ctaLabel}
               </a>
             </article>
           ))}

@@ -37,6 +37,8 @@ export const brand = {
   footerLine: "Military owned and operated",
   priceNote:
     "Starting prices are a guide. The final price is confirmed after a quick walkthrough and quote.",
+  ctaLabel: "Request a Free Estimate",
+  ctaHref: "/?request=estimate#quote",
   estimate: {
     title: "Not sure which clean you need?",
     lead: "We'll come take a look, free.",
@@ -254,8 +256,8 @@ export const brand = {
         detail: "Weekly, biweekly, monthly, or a one-time visit, arranged around the home.",
       },
     ],
-    ctaTitle: "Ready to book a clean?",
-    ctaLead: "Tell us about the home. We confirm the price before the first visit.",
+    ctaTitle: "Ready to request a free estimate?",
+    ctaLead: "Tell us about the home. We walk through first, then confirm the price before the first clean.",
   },
 } as const;
 

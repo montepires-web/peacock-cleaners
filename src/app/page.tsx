@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { BookBand } from "@/components/book-band";
 import { EstimateOffer } from "@/components/estimate-offer";
 import { FaqTeaser } from "@/components/faq-teaser";
 import { Contact } from "@/components/contact";
@@ -25,7 +24,6 @@ export default function Home() {
         <Features />
         <Packages />
         <Specialties />
-        <BookBand />
         <Partnership />
         <ServiceArea />
         <EstimateOffer />
@@ -36,11 +34,11 @@ export default function Home() {
               id="quote-heading"
               kicker="Quote"
               title="Tell us about the home"
-              lead="Book a clean, or ask for a free in-home estimate. We confirm the final price before the first clean."
+              lead="Request a free estimate. We walk through the home, then confirm the price before the first clean."
             />
             <ol className="steps">
-              <li>Choose a booking or a free estimate.</li>
-              <li>We follow up by phone or email.</li>
+              <li>Request a free estimate.</li>
+              <li>We follow up by phone or email to set the walkthrough.</li>
               <li>The price is confirmed before the first clean.</li>
             </ol>
             <p className="price-note">{brand.priceNote}</p>
