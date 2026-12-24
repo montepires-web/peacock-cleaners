@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { brand } from "@/config/brand";
 import { SectionHeading } from "@/components/section-heading";
 
@@ -16,6 +17,16 @@ export function Specialties() {
             <article className="specialty-card" key={item.title}>
               <h3>{item.title}</h3>
               <p>{item.summary}</p>
+              {item.title === "Move-in and move-out cleaning" ? (
+                <div className="rental-note">
+                  <p>{brand.rentals.homeNote}</p>
+                  <p>
+                    <Link className="text-link" href={brand.rentals.href}>
+                      {brand.rentals.homeLink}
+                    </Link>
+                  </p>
+                </div>
+              ) : null}
             </article>
           ))}
         </div>

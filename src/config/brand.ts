@@ -166,6 +166,35 @@ export const brand = {
       summary: "Cleans for homes between residents, as well as occupied rentals.",
     },
   ] as const,
+  rentals: {
+    href: "/rentals",
+    navLabel: "Tote Rental",
+    kicker: "Tote Rental",
+    title: "Reusable moving tote rentals",
+    lead: "Request reusable moving totes and a dolly from Peacock Cleaners. This is a rental request to Peacock Cleaners. We will follow up to confirm the dates, availability, and price. Nothing is charged on this page.",
+    area: "Delivery and pickup are included within the Peacock Cleaners service area: Lynchburg, Forest, Bedford, Amherst, and Madison Heights.",
+    priceNote:
+      "The price shown is for the rental period you choose. Peacock Cleaners will confirm the dates, availability, and price when we follow up.",
+    receivedNote:
+      "Your tote rental request was received. Peacock Cleaners will follow up to confirm the dates, availability, and price.",
+    homeNote:
+      "Moving? Peacock Cleaners rents reusable moving totes with a dolly. Delivery and pickup are included in our service area.",
+    homeLink: "See tote rentals",
+    addonTitle: "Moving tote rentals",
+    addonNote: "A rental request to Peacock Cleaners, separate from cleaning add-ons.",
+    periods: [
+      { id: "two-week", label: "2-week rental" },
+      { id: "four-week", label: "4-week rental" },
+    ],
+    packages: [
+      { id: "studio", name: "Studio", totes: 20, toteLabel: "20 totes + dolly", twoWeek: 95, fourWeek: 115 },
+      { id: "one-bed", name: "1-Bedroom", totes: 30, toteLabel: "30 totes + dolly", twoWeek: 125, fourWeek: 149 },
+      { id: "two-bed", name: "2-Bedroom", totes: 40, toteLabel: "40 totes + dolly", twoWeek: 159, fourWeek: 189 },
+      { id: "three-bed", name: "3-Bedroom", totes: 55, toteLabel: "55 totes + dolly", twoWeek: 199, fourWeek: 239 },
+      { id: "four-bed", name: "4-Bedroom", totes: 75, toteLabel: "75 totes + dolly", twoWeek: 249, fourWeek: 299 },
+      { id: "five-bed", name: "5-Bedroom", totes: 100, toteLabel: "100 totes + dolly", twoWeek: 309, fourWeek: 369 },
+    ],
+  },
   partnership: {
     title: "Cleaner Home. Cleaner Air.",
     body: "In partnership with Filter Run LLC, we can put home air filter replacement on a 3- or 6-month schedule. One less household task to remember.",
