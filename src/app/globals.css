@@ -1233,6 +1233,18 @@ select {
 }
 
 @media (max-width: 47.99rem) {
+  html {
+    scroll-padding-top: 14rem;
+  }
+
+  .section,
+  .hero,
+  .savings-block,
+  .addons-block,
+  .thanks {
+    scroll-margin-top: 14rem;
+  }
+
   .header-bar {
     flex-wrap: wrap;
     row-gap: 0.55rem;
