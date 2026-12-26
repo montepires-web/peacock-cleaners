@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SectionHeading } from "@/components/section-heading";
+import { brand } from "@/config/brand";
 
 export function FaqTeaser() {
   return (
@@ -9,7 +10,7 @@ export function FaqTeaser() {
           id="faq-teaser-heading"
           kicker="FAQ"
           title="Questions, answered"
-          lead="Service area, packages, add-ons, and how to book."
+          lead={brand.faq.teaserLead}
         />
         <Link className="text-link" href="/faq">
           Read the FAQ

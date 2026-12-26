@@ -66,12 +66,8 @@ function quoteEmailText(record: StoredQuote): string {
     `Frequency: ${record.frequencyLabel}`,
     `Home size: ${record.homeSize}`,
   ];
-  if (record.requestType === "estimate") {
-    lines.push(`Address: ${record.address}`);
-    lines.push(`Preferred days and times: ${record.visitWindows}`);
-  } else {
-    lines.push(`Preferred date: ${record.startDate}`);
-  }
+  lines.push(`Address: ${record.address}`);
+  lines.push(`Preferred days and times: ${record.visitWindows}`);
   lines.push(`Notes: ${record.notes || "(none)"}`);
   return lines.join("\n");
 }

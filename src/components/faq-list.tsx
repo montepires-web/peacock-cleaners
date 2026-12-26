@@ -17,7 +17,8 @@ export function FaqList() {
         <div className="faq-answer">
           <p>
             Absolutely. Just tell us what matters most to you. For extras like inside the oven, inside
-            the fridge or interior windows, let us know when you book so we can plan the time. Add-ons
+            the fridge or interior windows, let us know when you request an estimate so we can plan the
+            time. Add-ons
             are priced separately (see our{" "}
             <Link className="text-link" href="/#addons">
               add-on list
@@ -104,7 +105,7 @@ export function FaqList() {
         <div className="faq-answer">
           <p>
             Payment is due when your cleaning is finished. We&apos;ll confirm the payment options when
-            you book.
+            we send your quote.
           </p>
         </div>
       </details>
@@ -175,7 +176,7 @@ export function FaqList() {
         </div>
       </details>
       <details className="faq-item">
-        <summary>Which clean should I book first?</summary>
+        <summary>Which clean should I start with?</summary>
         <div className="faq-answer">
           <p>
             {signature.title} is the one for a first visit, a deep or seasonal clean, or a home
@@ -252,13 +253,13 @@ export function FaqList() {
         </div>
       </details>
       <details className="faq-item">
-        <summary>How do I book or ask a question?</summary>
+        <summary>How do I request an estimate or ask a question?</summary>
         <div className="faq-answer">
           <p>Send the form, call, or email. We reply at the phone or email you give us.</p>
           <ul>
             <li>
-              <Link className="text-link" href="/#quote">
-                Quote form
+              <Link className="text-link" href={brand.ctaHref}>
+                Request a free estimate
               </Link>
             </li>
             <li>

@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { EstimateOffer } from "@/components/estimate-offer";
 import { FaqTeaser } from "@/components/faq-teaser";
 import { Contact } from "@/components/contact";
@@ -42,9 +41,7 @@ export default function Home() {
               <li>The price is confirmed before the first clean.</li>
             </ol>
             <p className="price-note">{brand.priceNote}</p>
-            <Suspense fallback={<p className="quote-card">Loading the form…</p>}>
-              <QuoteForm />
-            </Suspense>
+            <QuoteForm />
           </div>
         </section>
         <FaqTeaser />

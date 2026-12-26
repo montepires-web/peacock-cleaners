@@ -165,11 +165,10 @@ export function validateQuote(
   const address = (strings.address ?? "").replace(/\s+/g, " ");
   const visitWindows = (strings.visitWindows ?? "").replace(/[ \t]+/g, " ").trim();
   const notes = strings.notes ?? "";
-  const request = brand.requests.find((item) => item.id === requestType);
-  const isEstimate = request?.id === "estimate";
+  const request = requestType === "" || requestType === brand.request.id ? brand.request : undefined;
 
   if (!request) {
-    errors.requestType = "Choose book a clean or a free in-home estimate.";
+    errors.requestType = brand.form.invalidRequest;
   }
 
   if (!/^[\p{L}][\p{L}\s.'-]{1,79}$/u.test(name)) {
@@ -193,8 +192,6 @@ export function validateQuote(
     if (!packageIds.has(packageId)) {
       errors.package = "Choose a package.";
     }
-  } else if (!isEstimate) {
-    errors.package = "Choose a package.";
   }
 
   if (!frequencyIds.has(frequency)) {
@@ -207,20 +204,15 @@ export function validateQuote(
 
   const today = todayInServiceArea();
   const maxDate = `${Number(today.slice(0, 4)) + 2}-12-31`;
-  if (!isEstimate && (!isRealDate(startDate) || startDate < today || startDate > maxDate)) {
-    errors.startDate = "Choose a date from today onward.";
-  }
-  if (isEstimate && startDate && (!isRealDate(startDate) || startDate < today || startDate > maxDate)) {
+  if (startDate && (!isRealDate(startDate) || startDate < today || startDate > maxDate)) {
     errors.startDate = "Choose a date from today onward.";
   }
 
-  if (isEstimate) {
-    if (address.length < 4 || address.length > 160) {
-      errors.address = "Enter the street address for the walkthrough.";
-    }
-    if (visitWindows.length < 3 || visitWindows.length > 300) {
-      errors.visitWindows = "Tell us a few days and times that work.";
-    }
+  if (address.length < 4 || address.length > 160) {
+    errors.address = "Enter the street address for the walkthrough.";
+  }
+  if (visitWindows.length < 3 || visitWindows.length > 300) {
+    errors.visitWindows = "Tell us a few days and times that work.";
   }
 
   if (notes.length > 2000) {
@@ -266,9 +258,9 @@ export function validateQuote(
       frequency: cadence.id,
       frequencyLabel: cadence.title,
       homeSize,
-      startDate: isEstimate ? "" : startDate,
-      address: isEstimate ? address : "",
-      visitWindows: isEstimate ? visitWindows : "",
+      startDate: "",
+      address,
+      visitWindows,
       notes,
     },
   };
