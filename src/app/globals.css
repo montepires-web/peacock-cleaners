@@ -1233,10 +1233,6 @@ select {
 }
 
 @media (max-width: 47.99rem) {
-  html {
-    scroll-padding-top: 14rem;
-  }
-
   .section,
   .hero,
   .savings-block,
