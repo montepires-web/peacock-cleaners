@@ -44,9 +44,56 @@ export const brand = {
     lead: "We'll come take a look, free.",
     body: "We visit, walk through the home, and give an exact price before the first clean. There is no obligation.",
   },
-  requests: [
-    { id: "book", title: "Book a clean", subject: "Booking request" },
-    { id: "estimate", title: "Free in-home estimate", subject: "Free estimate request" },
+  request: {
+    id: "estimate",
+    title: "Free in-home estimate",
+    subject: "Free estimate request",
+  } as const,
+  form: {
+    successKicker: "Free estimate",
+    successMessage: "Your free estimate request is in. We will reach out to set the walkthrough.",
+    sendAnother: "Send another request",
+    invalidRequest: "This form is for a free in-home estimate.",
+    packageHint: "Optional for a free estimate.",
+    packagePlaceholder: "No preference yet",
+  },
+  faq: {
+    teaserLead: "Service area, packages, add-ons, and how to request an estimate.",
+    pageLead: "Estimates, pricing, visits, and where we clean.",
+  },
+  processSteps: [
+    {
+      title: "Let's Talk",
+      body: "It starts with a quick call, text or quote request. We'll ask about your home, what you need and how often, so we understand exactly what you're looking for.",
+    },
+    {
+      title: "Free In-Home Estimate",
+      body: "We come out and walk through your home with you at no cost. It lets us see the space, answer your questions and agree on what each clean should cover.",
+    },
+    {
+      title: "Your Custom Quote",
+      body: "Usually within one business day, you'll get a clear written quote with the recommended service, price and next steps. No surprises.",
+    },
+    {
+      title: "Your First Date",
+      body: "Once you say yes, we lock in your first date and send you everything you need to know before we arrive.",
+    },
+    {
+      title: "Your Home Profile",
+      body: "We keep notes on your home: your preferences, how we get in, your pets, surfaces that need special care and anything else that matters. That way every visit is consistent.",
+    },
+    {
+      title: "Your First Clean",
+      body: "Our team arrives with all the supplies and equipment, and you never have to provide cleaning supplies. The first visit sets the standard for every clean after it.",
+    },
+    {
+      title: "Your Regular Schedule",
+      body: "After the first clean, we check in to hear what you thought and fine-tune anything you'd like. Then we set your regular day and time: weekly, every two weeks or monthly.",
+    },
+    {
+      title: "Always Improving",
+      body: "We keep checking in, so your home stays the way you like it. If something isn't right, tell us and we'll make it right.",
+    },
   ] as const,
   communityDiscount: {
     title: "Community & Hero Discount",
@@ -211,7 +258,7 @@ export const brand = {
       {
         id: "sample-forest",
         quote:
-          "Sample review: a rental turnover that was easy to book, with the rooms reset between guests.",
+          "Sample review: a rental turnover that was easy to arrange, with the rooms reset between guests.",
         attribution: "Sample Client — Forest, VA",
       },
       {
@@ -272,7 +319,7 @@ export type PackageId = (typeof formPackages)[number]["id"];
 export type AddonId = (typeof brand.addons)[number]["id"];
 export type FrequencyId = (typeof brand.frequencies)[number]["id"];
 export type TownOption = (typeof formTowns)[number];
-export type RequestType = (typeof brand.requests)[number]["id"];
+export type RequestType = typeof brand.request.id;
 
 export function communityDiscountDetail() {
   const { percent, audience } = brand.communityDiscount;
@@ -291,7 +338,7 @@ export function referralOfferLine() {
 export function referralDetail() {
   const { giveAmount, getAmount } = brand.referralProgram;
   if (giveAmount === getAmount) {
-    return `When a client refers a friend who books their first clean, both get $${giveAmount} off.`;
+    return `When a client refers a friend who starts their first clean, both get $${giveAmount} off.`;
   }
-  return `When a client refers a friend who books their first clean, they get $${giveAmount} off and you get $${getAmount} off.`;
+  return `When a client refers a friend who starts their first clean, they get $${giveAmount} off and you get $${getAmount} off.`;
 }

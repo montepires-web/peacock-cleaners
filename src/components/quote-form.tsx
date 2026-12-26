@@ -1,14 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { useSearchParams } from "next/navigation";
-import { brand, formPackages, formTowns, type RequestType } from "@/config/brand";
-import { todayInServiceArea, validateQuote, type QuoteErrors, type QuoteField } from "@/lib/quote";
+import { brand, formPackages, formTowns } from "@/config/brand";
+import { validateQuote, type QuoteErrors, type QuoteField } from "@/lib/quote";
 
 type Status = "idle" | "submitting" | "success";
 
 const fieldOrder = [
-  "requestType",
   "name",
   "phone",
   "email",
@@ -16,7 +14,6 @@ const fieldOrder = [
   "package",
   "frequency",
   "homeSize",
-  "startDate",
   "address",
   "visitWindows",
   "addons",
@@ -84,16 +81,6 @@ export function QuoteForm() {
   const [reference, setReference] = useState("");
   const [firstName, setFirstName] = useState("");
   const [formKey, setFormKey] = useState(0);
-  const searchParams = useSearchParams();
-  const urlKey = searchParams.toString();
-  const urlRequest: RequestType = searchParams.get("request") === "book" ? "book" : "estimate";
-  const [requestType, setRequestType] = useState<RequestType>(urlRequest);
-  const [seenUrl, setSeenUrl] = useState(urlKey);
-  if (seenUrl !== urlKey) {
-    setSeenUrl(urlKey);
-    setRequestType(urlRequest);
-  }
-  const isEstimate = requestType === "estimate";
 
   useEffect(() => {
     if (status !== "success") return;
@@ -104,7 +91,6 @@ export function QuoteForm() {
   }, [status]);
 
   const ids = {
-    requestType: `${formId}-request-book`,
     name: `${formId}-name`,
     phone: `${formId}-phone`,
     email: `${formId}-email`,
@@ -112,7 +98,6 @@ export function QuoteForm() {
     package: `${formId}-package`,
     frequency: `${formId}-frequency`,
     homeSize: `${formId}-home`,
-    startDate: `${formId}-date`,
     address: `${formId}-address`,
     visitWindows: `${formId}-windows`,
     addons: `${formId}-addons`,
@@ -125,7 +110,7 @@ export function QuoteForm() {
 
     const data = new FormData(event.currentTarget);
     const payload = {
-      requestType,
+      requestType: brand.request.id,
       name: String(data.get("name") ?? ""),
       phone: String(data.get("phone") ?? ""),
       email: String(data.get("email") ?? ""),
@@ -134,7 +119,7 @@ export function QuoteForm() {
       addons: data.getAll("addons").map(String),
       frequency: String(data.get("frequency") ?? ""),
       homeSize: String(data.get("homeSize") ?? ""),
-      startDate: String(data.get("startDate") ?? ""),
+      startDate: "",
       address: String(data.get("address") ?? ""),
       visitWindows: String(data.get("visitWindows") ?? ""),
       notes: String(data.get("notes") ?? ""),
@@ -186,13 +171,9 @@ export function QuoteForm() {
   if (status === "success") {
     return (
       <div className="quote-card thanks" ref={thanksRef} tabIndex={-1} role="status">
-        <p className="kicker">{isEstimate ? "Free estimate" : "Booking request"}</p>
+        <p className="kicker">{brand.form.successKicker}</p>
         <h3>{firstName ? `Thanks, ${firstName}.` : "Thanks."}</h3>
-        <p>
-          {isEstimate
-            ? "Your free estimate request is in. We will reach out to set the walkthrough."
-            : "Your booking request is in. We will reach out at the phone or email you gave us."}
-        </p>
+        <p>{brand.form.successMessage}</p>
         <p className="reference">
           Reference <span>{reference}</span>
         </p>
@@ -204,11 +185,10 @@ export function QuoteForm() {
             setErrors({});
             setReference("");
             setFirstName("");
-            setRequestType("book");
             setFormKey((value) => value + 1);
           }}
         >
-          Send another request
+          {brand.form.sendAnother}
         </button>
       </div>
     );
@@ -231,6 +211,11 @@ export function QuoteForm() {
           Please fix the highlighted fields.
         </p>
       ) : null}
+      {errors.requestType ? (
+        <p className="form-alert" role="alert">
+          {errors.requestType}
+        </p>
+      ) : null}
       <div className="hp" aria-hidden="true">
         <label htmlFor={`${formId}-company`}>Company website</label>
         <input
@@ -242,50 +227,6 @@ export function QuoteForm() {
         />
       </div>
       <div className="form-grid">
-        <fieldset
-          className="field span-2"
-          aria-describedby={errors.requestType ? `${formId}-request-error` : undefined}
-        >
-          <legend>
-            Request
-            <span className="req" aria-hidden="true">
-              {" "}
-              *
-            </span>
-            <span className="sr-only"> required</span>
-          </legend>
-          <div className="choice-row">
-            {brand.requests.map((item) => (
-              <label className="check" key={item.id} htmlFor={`${formId}-request-${item.id}`}>
-                <input
-                  id={item.id === "book" ? ids.requestType : `${formId}-request-${item.id}`}
-                  type="radio"
-                  name="requestType"
-                  value={item.id}
-                  checked={requestType === item.id}
-                  onChange={() => {
-                    setRequestType(item.id);
-                    setErrors((current) => {
-                      const next = { ...current };
-                      delete next.requestType;
-                      delete next.package;
-                      delete next.startDate;
-                      delete next.address;
-                      delete next.visitWindows;
-                      return next;
-                    });
-                  }}
-                />
-                <span>{item.title}</span>
-              </label>
-            ))}
-          </div>
-          {errors.requestType ? (
-            <p className="field-error" id={`${formId}-request-error`}>
-              {errors.requestType}
-            </p>
-          ) : null}
-        </fieldset>
         <Field id={ids.name} label="Name" required error={errors.name}>
           <input
             id={ids.name}
@@ -348,21 +289,17 @@ export function QuoteForm() {
         <Field
           id={ids.package}
           label="Package"
-          required={!isEstimate}
-          hint={isEstimate ? "Optional for a free estimate." : undefined}
+          hint={brand.form.packageHint}
           error={errors.package}
         >
           <select
             id={ids.package}
             name="package"
             defaultValue=""
-            required={!isEstimate}
             aria-invalid={errors.package ? true : undefined}
-            aria-describedby={describedBy(ids.package, isEstimate, errors.package)}
+            aria-describedby={describedBy(ids.package, true, errors.package)}
           >
-            <option value="" disabled={!isEstimate}>
-              {isEstimate ? "No preference yet" : "Select a package"}
-            </option>
+            <option value="">{brand.form.packagePlaceholder}</option>
             {formPackages.map((item) => (
               <option key={item.id} value={item.id}>
                 {item.startingAt == null ? item.title : `${item.title}, from $${item.startingAt}`}
@@ -405,58 +342,40 @@ export function QuoteForm() {
             aria-describedby={describedBy(ids.homeSize, true, errors.homeSize)}
           />
         </Field>
-        {isEstimate ? (
-          <>
-            <Field
-              id={ids.address}
-              label="Street address"
-              required
-              hint="For the walkthrough only. It is not shown on the site."
-              className="span-2"
-              error={errors.address}
-            >
-              <input
-                id={ids.address}
-                name="address"
-                autoComplete="street-address"
-                required
-                aria-invalid={errors.address ? true : undefined}
-                aria-describedby={describedBy(ids.address, true, errors.address)}
-              />
-            </Field>
-            <Field
-              id={ids.visitWindows}
-              label="Preferred days and times"
-              required
-              hint="A few times that work for the walkthrough."
-              className="span-2"
-              error={errors.visitWindows}
-            >
-              <textarea
-                id={ids.visitWindows}
-                name="visitWindows"
-                rows={3}
-                required
-                aria-invalid={errors.visitWindows ? true : undefined}
-                aria-describedby={describedBy(ids.visitWindows, true, errors.visitWindows)}
-              />
-            </Field>
-          </>
-        ) : (
-          <Field id={ids.startDate} label="Preferred date" required error={errors.startDate}>
-            <input
-              id={ids.startDate}
-              name="startDate"
-              type="date"
-              required
-              onFocus={(event) => {
-                event.currentTarget.min = todayInServiceArea();
-              }}
-              aria-invalid={errors.startDate ? true : undefined}
-              aria-describedby={describedBy(ids.startDate, false, errors.startDate)}
-            />
-          </Field>
-        )}
+        <Field
+          id={ids.address}
+          label="Street address"
+          required
+          hint="For the walkthrough only. It is not shown on the site."
+          className="span-2"
+          error={errors.address}
+        >
+          <input
+            id={ids.address}
+            name="address"
+            autoComplete="street-address"
+            required
+            aria-invalid={errors.address ? true : undefined}
+            aria-describedby={describedBy(ids.address, true, errors.address)}
+          />
+        </Field>
+        <Field
+          id={ids.visitWindows}
+          label="Preferred days and times"
+          required
+          hint="A few times that work for the walkthrough."
+          className="span-2"
+          error={errors.visitWindows}
+        >
+          <textarea
+            id={ids.visitWindows}
+            name="visitWindows"
+            rows={3}
+            required
+            aria-invalid={errors.visitWindows ? true : undefined}
+            aria-describedby={describedBy(ids.visitWindows, true, errors.visitWindows)}
+          />
+        </Field>
         <fieldset
           className="field span-2 addon-field"
           aria-describedby={errors.addons ? `${ids.addons}-error` : undefined}
@@ -503,7 +422,7 @@ export function QuoteForm() {
         </Field>
       </div>
       <button className="btn btn-primary btn-submit" type="submit" disabled={status === "submitting"}>
-        {status === "submitting" ? "Sending…" : isEstimate ? brand.ctaLabel : "Request your quote"}
+        {status === "submitting" ? "Sending…" : brand.ctaLabel}
       </button>
       <noscript>
         <p className="hint">This form needs JavaScript. Use the phone or email in the contact section.</p>

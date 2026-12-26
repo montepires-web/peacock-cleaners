@@ -32,7 +32,7 @@ export default function FaqPage() {
               id="faq-heading"
               kicker="FAQ"
               title="Questions, answered"
-              lead="Booking, pricing, visits, and where we clean."
+              lead={brand.faq.pageLead}
             />
             <FaqList />
             <div className="faq-cta">

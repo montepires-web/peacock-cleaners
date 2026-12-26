@@ -4,41 +4,6 @@ import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { brand } from "@/config/brand";
 
-const steps = [
-  {
-    title: "Let's Talk",
-    body: "It starts with a quick call, text or quote request. We'll ask about your home, what you need and how often, so we understand exactly what you're looking for.",
-  },
-  {
-    title: "Free In-Home Estimate",
-    body: "We come out and walk through your home with you at no cost. It lets us see the space, answer your questions and agree on what each clean should cover.",
-  },
-  {
-    title: "Your Custom Quote",
-    body: "Usually within one business day, you'll get a clear written quote with the recommended service, price and next steps. No surprises.",
-  },
-  {
-    title: "Easy Booking",
-    body: "Once you say yes, we lock in your first date and send you everything you need to know before we arrive.",
-  },
-  {
-    title: "Your Home Profile",
-    body: "We keep notes on your home: your preferences, how we get in, your pets, surfaces that need special care and anything else that matters. That way every visit is consistent.",
-  },
-  {
-    title: "Your First Clean",
-    body: "Our team arrives with all the supplies and equipment, and you never have to provide cleaning supplies. The first visit sets the standard for every clean after it.",
-  },
-  {
-    title: "Your Regular Schedule",
-    body: "After the first clean, we check in to hear what you thought and fine-tune anything you'd like. Then we set your regular day and time: weekly, every two weeks or monthly.",
-  },
-  {
-    title: "Always Improving",
-    body: "We keep checking in, so your home stays the way you like it. If something isn't right, tell us and we'll make it right.",
-  },
-] as const;
-
 export const metadata: Metadata = {
   title: `Our Process | ${brand.name}`,
   description: "From the first call to every clean after, here's how we take care of your home.",
@@ -68,7 +33,7 @@ export default function ProcessPage() {
               </p>
             </div>
             <ol className="process-steps">
-              {steps.map((step, index) => (
+              {brand.processSteps.map((step, index) => (
                 <li key={step.title}>
                   <span className="process-num" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}

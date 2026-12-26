@@ -903,8 +903,7 @@ select {
   padding-right: 2.2rem;
 }
 
-.checks,
-.choice-row {
+.checks {
   display: grid;
   gap: 0.4rem;
 }
@@ -1234,6 +1233,14 @@ select {
 }
 
 @media (max-width: 47.99rem) {
+  .section,
+  .hero,
+  .savings-block,
+  .addons-block,
+  .thanks {
+    scroll-margin-top: 14rem;
+  }
+
   .header-bar {
     flex-wrap: wrap;
     row-gap: 0.55rem;
@@ -1333,9 +1340,6 @@ select {
     gap: 0.4rem 1.2rem;
   }
 
-  .choice-row {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 
 @media (min-width: 64rem) {
