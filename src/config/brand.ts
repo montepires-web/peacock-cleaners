@@ -234,10 +234,9 @@ export const brand = {
       placeholderCaption: "Erica & Paulo / the team — drop in a real photo here.",
     },
     storyHeading: "A local team you can welcome in",
-    storyNote: "Placeholder founder story — replace with Erica and Paulo's own words before launch.",
     story: [
-      "Erica and Paulo run Peacock Cleaners as a local, military-owned and operated cleaning business. The work is residential and rental homes in Lynchburg and the towns nearby, with the same care they would want in their own house.",
-      "This founder story is placeholder copy. Replace it with the real introduction from Erica and Paulo before launch.",
+      "We're Erica and Paulo, and we run Peacock Cleaners as a local, military-owned and operated cleaning business serving Lynchburg and the towns nearby. As parents of three kids—two grown and one still at home—we know firsthand how busy life gets and how much difference a calm, well-kept home makes. For us, the whole point is taking stress off your plate.",
+      "Erica is the organized one who keeps the house running and loves bringing order to busy rooms and closets, and together we bring the same care and attention to detail to your home that we expect in our own. Outside of work, we love to travel—often with Feijão, our Portuguese Chihuahua mix, right along for the ride.",
     ],
     experienceTitle: "10+ Years of Rental & Airbnb Experience",
     experienceBody:

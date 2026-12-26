@@ -61,7 +61,6 @@ export default function MeetUsPage() {
               </figure>
               <div className="meet-story">
                 <h2>{meetUs.storyHeading}</h2>
-                <p className="sample-note">{meetUs.storyNote}</p>
                 {meetUs.story.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
