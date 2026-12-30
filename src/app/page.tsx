@@ -9,7 +9,6 @@ import { Hero } from "@/components/hero";
 import { Packages } from "@/components/packages";
 import { Partnership } from "@/components/partnership";
 import { QuoteForm } from "@/components/quote-form";
-import { Reviews } from "@/components/reviews";
 import { SectionHeading } from "@/components/section-heading";
 import { ServiceArea } from "@/components/service-area";
 import { Specialties } from "@/components/specialties";
@@ -27,7 +26,6 @@ export default function Home() {
         <Partnership />
         <ServiceArea />
         <EstimateOffer />
-        <Reviews />
         <section className="section quote-section" id="quote" aria-labelledby="quote-heading">
           <div className="wrap">
             <SectionHeading

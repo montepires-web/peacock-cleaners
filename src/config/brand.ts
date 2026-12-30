@@ -195,33 +195,6 @@ export const brand = {
     href: "https://filterrun.com",
     linkLabel: "filterrun.com",
   },
-  reviews: {
-    kicker: "Reviews",
-    title: "Notes from the homes we clean",
-    lead: "A short look at the kind of visit we aim for. These cards are samples until real client notes are ready.",
-    placeholderNote:
-      "Sample reviews — replace with real client testimonials before launch.",
-    items: [
-      {
-        id: "sample-lynchburg",
-        quote:
-          "Sample review: a regular clean that left the kitchen and baths ready for the week, on the day we asked for.",
-        attribution: "Sample Client — Lynchburg, VA",
-      },
-      {
-        id: "sample-forest",
-        quote:
-          "Sample review: a rental turnover that was easy to book, with the rooms reset between guests.",
-        attribution: "Sample Client — Forest, VA",
-      },
-      {
-        id: "sample-bedford",
-        quote:
-          "Sample review: a deeper first visit, then a steady schedule so the house did not start over each time.",
-        attribution: "Sample Client — Bedford, VA",
-      },
-    ],
-  },
   meetUs: {
     kicker: "Meet Us",
     title: "Meet Us",
