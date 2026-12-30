@@ -583,10 +583,6 @@ img {
   color: var(--muted);
 }
 
-.reviews-section {
-  background: var(--paper);
-}
-
 .sample-note {
   max-width: 42rem;
   margin: 0 0 1.1rem;
@@ -594,53 +590,16 @@ img {
   font-size: 0.95rem;
 }
 
-.sample-badge {
-  display: inline-flex;
-  align-items: center;
-  margin: 0 0 0.7rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-  background: var(--gold-wash);
-  color: var(--navy);
-  font-size: 0.75rem;
-  font-weight: 750;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.review-grid,
 .meet-highlights {
   display: grid;
   gap: 1rem;
 }
 
-.review-card,
 .meet-highlights li {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 1.15rem;
   box-shadow: 0 14px 36px rgba(4, 42, 93, 0.05);
-}
-
-.review-card {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 1.15rem 1.1rem 1.2rem;
-}
-
-.review-card blockquote {
-  margin: 0;
-}
-
-.review-card blockquote p {
-  color: var(--navy);
-}
-
-.review-card figcaption {
-  margin-top: 0.9rem;
-  color: var(--muted);
-  font-weight: 700;
 }
 
 .meet-page h1 {
@@ -1303,7 +1262,6 @@ select {
   .package-grid,
   .specialty-grid,
   .contact-grid,
-  .review-grid,
   .meet-highlights {
     grid-template-columns: 1fr 1fr;
   }
@@ -1361,8 +1319,7 @@ select {
     align-items: stretch;
   }
 
-  .specialty-grid,
-  .review-grid {
+  .specialty-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 
